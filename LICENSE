@@ -1,0 +1,14 @@
+Copyright (c) 2026 Vaibhav Kumar. All rights reserved.
+
+You may play the game at https://vaibhav-kumar-dev.github.io/brick-train-set/
+and read the code in this repository.
+
+You may not copy, change, publish, share or sell the game, its code or its
+pictures, or any part of them, without written permission from Vaibhav Kumar.
+
+Some parts were made by others and keep their own licences. three.js
+(vendor/three.min.js) is under the MIT License. The fonts in the folder "fonts"
+are under the SIL Open Font License 1.1. Their licence texts are in the folders
+"vendor" and "fonts".
+
+THE GAME AND ITS CODE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

@@ -129,13 +129,11 @@ Your set, your coins and your place in the story are saved in your own browser. 
 - Where the browser allows it, the studio draws the film picture by picture and writes the video file itself, so a slow computer gets the same smooth film.
 - On a slow device the page lowers the picture quality step by step to stay playable.
 
-## Run it yourself
+## How it runs
 
 Any small web server will do:
 
 ```bash
-git clone https://github.com/vaibhav-kumar-dev/brick-train-set.git
-cd brick-train-set
 python3 -m http.server 8000
 ```
 
@@ -166,3 +164,7 @@ npm test                           # opens the page, walks through Neon Nagar an
 ## Thanks
 
 [three.js](https://threejs.org) is under the MIT licence. The fonts [Titan One](https://fonts.google.com/specimen/Titan+One), [Baloo 2](https://fonts.google.com/specimen/Baloo+2), [Bungee](https://fonts.google.com/specimen/Bungee) and [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) are under the SIL Open Font License 1.1. The licence texts are in `vendor` and `fonts`.
+
+## License
+
+© 2026 Vaibhav Kumar. All rights reserved. You are welcome to play the game and read the code. To use, copy or change any of it, please ask me first. The details are in [LICENSE](LICENSE). three.js and the fonts keep their own licences.
