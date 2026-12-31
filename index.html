@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brick train set</title>
+<meta name="description" content="A 3D world of toy bricks that runs in the browser. Lay tracks and drive cartoon trains, bend roller coasters, run a railway company, play 32 small games, or walk, drive and fly through Neon Nagar, a giant open world with animals to ride, missions, digging and building.">
+<meta name="author" content="Vaibhav Kumar">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b3f9e">
+<link rel="canonical" href="https://vaibhav-kumar-dev.github.io/brick-train-set/">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brick train set">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brick train set">
+<meta property="og:description" content="Lay tracks, drive cartoon trains, play 32 small games, or explore Neon Nagar, a giant open world made of bricks.">
+<meta property="og:url" content="https://vaibhav-kumar-dev.github.io/brick-train-set/">
+<meta property="og:image" content="https://vaibhav-kumar-dev.github.io/brick-train-set/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cartoon steam engine pulls the letters BRICK over a viaduct, all made of toy bricks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brick train set">
+<meta name="twitter:description" content="Lay tracks, drive cartoon trains, play 32 small games, or explore Neon Nagar, a giant open world made of bricks.">
+<meta name="twitter:image" content="https://vaibhav-kumar-dev.github.io/brick-train-set/social.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=c81c06dbaa">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="game.js?v=dfc0b907f7"></script>
+</head>
+<body>
+<noscript>This page is a 3D game and needs JavaScript.</noscript>
+<div id="sky" aria-hidden="true"><i id="moon"></i></div>
+<canvas id="view" tabindex="0" aria-label="Toy train board in 3D. Drag to turn it all the way round, pinch or scroll to zoom, tap things to play with them."></canvas>
+
+<div id="load" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header id="head">
+  <h1>Brick train set</h1>
+  <p id="hint" role="status">Opening the box and laying the tracks</p>
+  <button id="opensets" class="chip"><svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM5 5h5v3H5zM14 5h5v3h-5z"/></svg>Train sets</button>
+</header>
+
+<div id="top">
+  <button class="dot" id="sound" aria-pressed="true" aria-label="Sound"></button>
+  <button class="dot" id="lock" aria-pressed="false" aria-label="Kids lock"></button>
+  <button class="dot" id="share" aria-label="Share this page"></button>
+</div>
+
+<div id="look" role="group" aria-label="Camera">
+  <button class="dot" id="cinebtn" aria-label="Photo and film studio"></button>
+  <button class="dot" id="camera" aria-label="Change camera"></button>
+  <button class="dot" id="spin" aria-pressed="false" aria-label="Turn round 360 degrees"></button>
+  <button class="dot" id="zin" aria-label="Zoom in"></button>
+  <button class="dot" id="zout" aria-label="Zoom out"></button>
+</div>
+
+<div id="play" role="group" aria-label="Drive the trains">
+  <button class="big" id="gamesbtn" style="--c:#7a45c9" aria-label="Games"><span>Games</span></button>
+  <button class="big" id="ridebtn" style="--c:#c2247a" aria-label="Ride: drive, sit, dive, walk or fly"><span>Ride</span></button>
+  <button class="big" id="go" style="--c:#2ea043"><span>Stop</span></button>
+  <button class="big" id="boost" style="--c:#ff7a1a"><span>Boost</span></button>
+  <button class="big" id="horn" style="--c:#e5322d"><span>Horn</span></button>
+  <button class="big" id="light" style="--c:#4a3fc0"><span>Night</span></button>
+</div>
+
+<section id="dock" aria-label="Build">
+  <div id="tray" hidden>
+    <div id="mine" hidden></div>
+    <div id="bar">
+      <button id="shut" class="tool" aria-label="Close"></button><b id="trayname"></b>
+      <button class="tool" data-tool="look"><span>Look</span></button><button class="tool" data-tool="paint"><span>Paint</span></button><button class="tool" data-tool="erase"><span>Rub out</span></button><button class="tool" id="undo"><span>Undo</span></button><button class="tool" id="redo"><span>Redo</span></button>
+    </div>
+    <div id="rooms" class="scroll" hidden></div>
+    <div id="opts" class="scroll" hidden></div>
+    <div id="shelf"><div id="items" class="scroll"></div><button id="prev" aria-label="Back" hidden></button><button id="next" aria-label="More" hidden></button></div>
+  </div>
+  <nav id="tabs" aria-label="Parts"></nav>
+</section>
+
+<div id="card" hidden></div>
+
+<div id="cine" hidden>
+  <div id="shot"><b id="shotwords"></b><i id="shotring"></i></div>
+  <div id="cinetop"><button class="dot" id="cineoff" aria-label="Close the studio"></button><div id="cinetabs" role="group" aria-label="Photo or film"><button data-c="photo">Photo</button><button data-c="film">Film</button></div></div>
+  <div id="cinepanel"><div id="cineopts" class="scroll"></div><div id="cinegrps" class="scroll"></div><div id="cineact"><button id="snap" aria-label="Take the photo"><i></i></button><button class="chip" id="filmgo" style="--c:#2a8a3e" hidden>Watch</button><button class="chip" id="filmrec" style="--c:#c21f3a" hidden>Make a video</button></div></div>
+</div>
+<div id="movie" hidden><canvas id="reel" hidden></canvas><i class="mb"></i><i class="mb"></i><div id="movcap"><b></b><span></span></div><div id="movdark"></div><div id="reelbar" role="progressbar" aria-label="Making your film" aria-valuemin="0" aria-valuemax="100"><b>Making your film</b><span id="reeltime"></span><i><u id="reelfill"></u></i></div><button id="moviestop" class="chip" style="--c:#c2247a">Stop</button></div>
+<div id="boss" hidden>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="bossbar"><div id="rank"><b id="rankn"></b><span id="ranks"></span><u><u id="rankbar"></u></u></div><div id="bcoins"><i></i><span>0</span></div></div>
+  <div id="orders" class="scroll" role="group" aria-label="Orders"></div>
+  <div id="fleet" role="group" aria-label="My trains"></div>
+  <div id="upg" hidden><b>Upgrades</b><div id="upgs" class="scroll"></div></div>
+  <div id="bossbtns"><button class="chip" id="bossup" style="--c:#2ea043">Upgrades</button><button class="chip" id="bossbld" style="--c:#c26a0a">Build</button><button class="chip" id="bossoff" style="--c:#c2247a">Leave</button></div>
+</div>
+<div id="opening" hidden>
+  <button id="opcity"><span class="oppics"><i></i><i></i><i></i><i></i></span><em>New</em><span class="optext"><b>Neon Nagar</b><span>A giant open world. Drive, fly, dive, ride a tiger, dig and build.</span></span><span class="opgo"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>Play</span></button>
+  <div id="oprow"><button id="playbig" style="--c:#2ea043"><i></i><b>Train set</b></button><button id="opboss" style="--c:#c9302e"><i></i><b>Railway Boss</b></button><button id="opgames" style="--c:#7a45c9"><i></i><b>32 games</b></button><button id="opfilm" style="--c:#1f6fe5"><i></i><b>Film studio</b></button></div>
+</div>
+<div id="wipe" aria-hidden="true"></div>
+<div id="mask" aria-hidden="true"><i></i></div>
+<div id="hud" hidden>
+  <button id="leave" class="chip" style="--c:#c2247a"><span>Get off</span></button>
+  <div id="info"><b id="who"></b><span><b id="speed">0</b> <i id="unit">km/h</i></span><em id="note" role="status"></em><div id="bars" hidden></div></div>
+  <div id="left"><div id="stick" aria-label="Move stick" hidden><i></i></div><div id="acts"></div></div>
+  <div id="right">
+    <button id="fire" hidden></button>
+    <div id="updown" hidden><button class="act" id="rise" aria-label="Up"></button><button class="act" id="sink" aria-label="Down"></button></div>
+    <div id="lever" role="slider" tabindex="0" aria-label="Lever" aria-orientation="vertical" aria-valuemin="-1" aria-valuemax="4" aria-valuenow="0" hidden><u>4</u><u>3</u><u>2</u><u>1</u><u>Stop</u><u>Back</u><i></i></div>
+    <div id="pad" role="group" aria-label="Keys" hidden></div>
+  </div>
+  <div id="gauge" hidden><i></i><b></b></div>
+<canvas id="radar" width="260" height="260" hidden></canvas>
+  <div id="shop" hidden><b id="shopname"></b><div id="wares" class="scroll"></div></div>
+  <figure id="photo" hidden><canvas></canvas><figcaption>Your ride photo</figcaption></figure>
+  <div id="result" role="dialog" aria-label="Result" hidden></div>
+</div>
+<div id="flash" aria-hidden="true"></div>
+
+<dialog id="rides" aria-labelledby="rideshead">
+  <div class="dh"><h2 id="rideshead">What do you want to ride?</h2><button class="tool" id="closerides" aria-label="Close"></button></div>
+  <div id="ridegrid"></div>
+</dialog>
+
+<dialog id="games" aria-labelledby="gameshead">
+  <div class="dh"><h2 id="gameshead">Games</h2><b id="starsum"></b><b id="purse"></b><button class="tool" id="closegames" aria-label="Close"></button></div>
+  <div id="gamejump"></div>
+  <div id="gamegrid"></div>
+</dialog>
+
+<dialog id="cineshow" aria-labelledby="showhead">
+  <div class="dh"><h2 id="showhead">Your photo</h2><button class="tool" id="closeshow" aria-label="Close"></button></div>
+  <div id="showpic"></div>
+  <div id="showrow"><p><span id="showtip"></span> <small id="showsize"></small></p><button class="chip" id="keepit" style="--c:#2a8a3e">Save</button></div>
+</dialog>
+
+<dialog id="bossask" aria-labelledby="bossaskh">
+  <div class="dh"><h2 id="bossaskh">Railway Boss</h2><button class="tool" id="closeboss" aria-label="Close"></button></div>
+  <p>Towns order goods. You send the trains, earn coins and build the best railway. Where do you want to start?</p>
+  <div id="bossgrid"></div>
+</dialog>
+
+<dialog id="sets" aria-labelledby="setshead">
+  <div class="dh"><h2 id="setshead">Pick a train set</h2><button class="tool" id="closesets" aria-label="Close"></button></div>
+  <div id="setgrid"></div>
+  <h3>Surprise me</h3>
+  <p>Tick what it should have. Every press makes a different set.</p>
+  <div id="wish"></div>
+  <div class="seg" id="crew"></div>
+  <button class="chip" id="surprise" style="--c:#8b4fd8">Make a surprise</button>
+  <h3>My saved sets</h3>
+  <div id="slots"></div>
+  <button class="chip" id="oldset" hidden>Open the set I had before the update</button>
+  <div class="two">
+    <div><h3><label for="signtext">Name on the board</label></h3><input id="signtext" maxlength="22" autocomplete="off" placeholder="Your railway's name"></div>
+    <div><h3>Board size</h3><div class="seg" id="sizes"></div></div>
+  </div>
+  <h3><label for="code">Send your set to a friend</label></h3>
+  <p>Copy the code and send it. Your friend pastes it here and presses Open.</p>
+  <div class="row"><button class="chip" id="copy">Copy my code</button><input id="code" autocomplete="off" placeholder="Paste a code here"><button class="chip" id="opencode">Open</button></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

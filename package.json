@@ -1,0 +1,19 @@
+{
+  "name": "brick-train-set",
+  "version": "6.0.0",
+  "description": "A 3D toy brick world in the browser: train tracks, small games and Neon Nagar, an open world",
+  "homepage": "https://vaibhav-kumar-dev.github.io/brick-train-set/",
+  "repository": "github:vaibhav-kumar-dev/brick-train-set",
+  "author": "Vaibhav Kumar",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/play.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "playwright": "^1.63.0"
+  }
+}
