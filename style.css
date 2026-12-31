@@ -1001,6 +1001,9 @@ input[type='range'] {
 #hud .act[aria-pressed='true'] {
   --c: #ffd640;
 }
+.act .long {
+  font-size: 0.85em;
+}
 #right {
   position: absolute;
   right: max(18px, env(safe-area-inset-right));
@@ -1021,6 +1024,7 @@ input[type='range'] {
   place-items: center;
   align-content: center;
   gap: 1px;
+  padding: 0 4px;
   border-radius: 15px;
   background: var(--paper);
   color: var(--ink);
@@ -1896,6 +1900,13 @@ input:not([type='range']) {
     grid-template: 60px 60px / repeat(3, 60px);
     gap: 7px;
   }
+  #pad button {
+    padding: 0 2px;
+  }
+  #pad span {
+    font-size: 12px;
+    line-height: 1;
+  }
   #right {
     gap: 12px;
     right: max(12px, env(safe-area-inset-right));
@@ -2081,8 +2092,13 @@ input:not([type='range']) {
     grid-template: 52px 52px / repeat(3, 56px);
     gap: 6px;
   }
+  #pad button {
+    padding: 0 1px;
+    gap: 0;
+  }
   #pad span {
-    font-size: 12px;
+    font-size: 11.5px;
+    line-height: 0.95;
   }
   #fire {
     width: 84px;

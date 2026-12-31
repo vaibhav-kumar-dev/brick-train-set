@@ -1273,7 +1273,7 @@ function hudFor() {
     ...A.map(n => {
       const [ic, name, f] = (G && G.ACTS && G.ACTS[n]) || ACTS[n],
         b = el('button', { className: 'act', innerHTML: icon(ic), attr: { 'data-a': n } });
-      b.append(el('span', { textContent: name }));
+      b.append(el('span', { textContent: name, className: name.split(' ').some(w => w.length > 8) ? 'long' : '' }));
       if (n == 'lamp') b.setAttribute('aria-pressed', !r.t.dark);
       if (n == 'lay') b.setAttribute('aria-pressed', !!r.t.man.lay);
       b.onclick = () => {
