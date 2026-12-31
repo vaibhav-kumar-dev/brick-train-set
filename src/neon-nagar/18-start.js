@@ -290,40 +290,45 @@
           FXB.add(w.x, w.y, w.z, 0, 0, 0, 0.1, 0.8, L.B, 1);
         }
     }
-    // the little firefly robot
-    const J = G.jug || (G.jug = { x: p.x, y: p.y + 2, z: p.z, yaw: 0 }),
-      off = !SV.done.m0 && !(Q && Q.M.id == 'm0');
+    // the little firefly robot: it waits at the tower, comes to meet you and then flies at your side, never between you and the camera
+    const J = G.jug || (G.jug = { x: p.x, y: p.y + 2, z: p.z, yaw: 0, s: 1.5 }),
+      off = !SV.done.m0 && !(Q && Q.M.id == 'm0'),
+      T0 = HERE.tower,
+      near = off && hypot(p.x - T0[0], p.z - T0[1]) < 16,
+      sy = sin(c.yaw),
+      cy = cos(c.yaw),
+      up = p.y + (v ? CARS[v.n].h + 0.8 : 1.75);
     let tx, ty, tz;
-    if (off) {
-      tx = HERE.tower[0];
-      tz = HERE.tower[1];
+    if (off && !near) {
+      tx = T0[0];
+      tz = T0[1];
       ty = 5;
     } else {
-      const y = c.yaw,
-        s = v ? 1.7 : 0.95;
-      tx = p.x - cos(y) * -s;
-      tz = p.z + sin(y) * -s;
-      ty = p.y + (v ? CARS[v.n].h + 0.8 : 1.75);
+      const s = v ? 1.7 : near ? 1.5 : 0.95,
+        f = near ? (v ? 4.6 : 2.9) : 0;
+      tx = p.x + cy * s + sy * f;
+      tz = p.z - sy * s + cy * f;
+      ty = up;
     }
-    const k = off ? 1 : ease(dt, hypot(tx - J.x, tz - J.z) > 40 ? 60 : 6);
+    const k = off && !HERE.jug ? 1 : ease(dt, hypot(tx - J.x, tz - J.z) > 40 ? 60 : near ? 3.5 : 6);
     J.x = lerp(J.x, tx, k);
     J.y = lerp(J.y, ty + sin(G.time * 2.4) * 0.13, k);
     J.z = lerp(J.z, tz, k);
+    J.s = lerp(J.s, off ? (near ? 1.1 : 1.5) : 0.8, ease(dt, 4));
+    if (!off) {
+      const dx = J.x - tx,
+        dy = J.y - ty,
+        dz = J.z - tz,
+        q = 1 / max(1, hypot(dx, dy, dz));
+      J.x = tx + dx * q;
+      J.y = ty + dy * q;
+      J.z = tz + dz * q;
+    } /* it keeps up, however fast you are */
     J.yaw = off
       ? atan2(p.x - J.x, p.z - J.z)
       : turnTo(J.yaw, talk && talk.who == 'jugnu' ? atan2(cam4.position.x - J.x, cam4.position.z - J.z) : v ? v.yaw : p.yaw, ease(dt, 5));
-    if (hypot(J.x - cam4.position.x, J.y + 0.4 - cam4.position.y, J.z - cam4.position.z) > (fp ? 1.6 : 1.3) && !G.rail) {
-      show4('jugnu', {
-        x: J.x,
-        y: J.y,
-        z: J.z,
-        yaw: J.yaw,
-        s: off ? 1.5 : 0.8,
-        ph: G.time * 30,
-        amp: 1,
-        A: rgb8('#ffe14d'),
-        B: rgb8('#7affff')
-      });
+    if (hypot(J.x - cam4.position.x, J.y + 0.4 - cam4.position.y, J.z - cam4.position.z) > (fp ? 1.6 : 2.4) && !G.rail) {
+      show4('jugnu', { x: J.x, y: J.y, z: J.z, yaw: J.yaw, s: J.s, ph: G.time * 30, amp: 1, A: rgb8('#ffe14d'), B: rgb8('#7affff') });
       if (V.uNite.value > 0.3) FLT.put(J.x, floorAt(J.x, J.z, J.y, 1) + 0.06, J.z, 0, 2.4, 2.4, 1, 1, 0.85, 0.3, 0.35 * V.uNite.value);
     }
     if (off) HERE.jug = 1;

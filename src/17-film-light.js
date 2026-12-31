@@ -205,7 +205,7 @@ function hdDraw(s, c, o = HD) {
     q.uTop.value = FX.d.height * 0.11;
     /* close things get a small shade */ fxDraw(FX.shade, FX.a[0]);
   }
-  for (const i of [0, 1]) {
+  for (const i of [0, 1, 0, 1]) {
     FX.soft.uniforms.tA.value = FX.a[i].texture;
     FX.soft.uniforms.uD.value.set(i ? 0 : 1 / FX.d.width, i ? 1 / FX.d.height : 0);
     fxDraw(FX.soft, FX.a[1 - i]);

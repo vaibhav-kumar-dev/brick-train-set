@@ -96,7 +96,7 @@ void main(){ vec3 p=position,n=normal,o=aL.xyz; int l=int(aL.w+.5),ps=int(iR.y+.
 void main(){ int k=int(vC.a+.5); vec3 a=vC.rgb,n=normalize(vN),E=vec3(0.),v=normalize(cameraPosition-vW); float gl=.5; if(k==1||k==8) a*=vA; if(k==2||k==9) a*=vB; float br=step(1.5,mod(vR.w,4.)),on=step(.5,mod(vR.w,2.));
   if(k==3||k==8||k==9){ E=a*mix(.75,2.3,uNite); a*=.4; } else if(k==4){ E=vec3(1.,.95,.8)*(.35+on*2.4); } else if(k==5){ E=vec3(1.,.03,.02)*(.12+on*.5*uNite+br*1.8); a*=.5; } else if(k==6){ a=vec3(.012,.016,.03); gl=2.2; } else if(k==7){ gl=1.5; a*=.8; }
   else if(k==10){ vec2 g=floor(vP.xy*34.); float t=floor(uTime*14.),r=h21(g+vec2(t*7.,t*3.)); E=mix(vec3(r),vec3(.1,.9,1.)*step(.5,r),.5)*(.7+.5*sin(vP.y*60.-uTime*20.))*1.1; a=vec3(.02); }
-  vec3 C=lit(a,n,vW,getShadowMask(),mix(.7,1.,n.y*.5+.5),gl)+E; float rim=pow(1.-max(dot(n,v),0.),3.); C+=(lampsAt(vW+n,n)*.5+skyAt(reflect(-v,n))*.25)*rim*a*2.; C=hazed(C,vW); ${G_END} }`;
+  vec3 C=lit(a,n,vW,getShadowMask(),mix(.7,1.,n.y*.5+.5),gl)+E; float rim=pow(1.-max(dot(n,v),0.),3.); C+=(lampsAt(vW+n,n)*.5+skyAt(reflect(-v,n))*.25)*rim*a*2.; C+=a*vec3(.24,.22,.27)*uNite*(.3+.7*max(dot(n,v),0.))*exp(-distance(cameraPosition,vW)*.07); C=hazed(C,vW); ${G_END} }`;
   const HOLO_F = `varying vec3 vW; varying vec3 vN; varying vec4 vC; varying vec3 vP; flat varying vec4 vR; flat varying vec3 vA; flat varying vec3 vB; void main(){ vec3 n=normalize(vN),v=normalize(cameraPosition-vW); float f=pow(1.-abs(dot(n,v)),1.6),s=.55+.45*sin(vW.y*5.5-uTime*5.),b=step(.93,h21(vec2(floor(vW.y*1.3),floor(uTime*9.)))),lu=dot(vC.rgb,vec3(.3,.5,.2)); vec3 c=mix(vA,vB,smoothstep(.2,.9,lu+.25*sin(vW.y*.2+uTime*.6)))*(f*1.5+.16+lu*.34)*(.6+.4*s)+b*vec3(.2,.3,.4)*vA; float d=distance(cameraPosition,vW); c*=vR.w*mix(.42,1.,uNite)*exp(-d*uHz*1.1); gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}`;
   const BUILD = {},
     MOD = {},
@@ -995,8 +995,8 @@ void main(){ int k=int(vC.a+.5); vec3 a=vC.rgb,n=normalize(vN),E=vec3(0.),v=norm
           k,
           [
             [1.18, 1.06],
-            [0.86, 1.86],
-            [0.78, 1.86],
+            [0.86, 2.12],
+            [0.78, 2.12],
             [1.06, 1.06]
           ],
           1.24,
@@ -1009,11 +1009,11 @@ void main(){ int k=int(vC.a+.5); vec3 a=vC.rgb,n=normalize(vN),E=vec3(0.),v=norm
           [
             [-1.34, 1.1],
             [-1.26, 1.1],
-            [-1.2, 1.84],
-            [0.86, 1.84],
-            [0.92, 1.94],
-            [-1.24, 1.98],
-            [-1.34, 1.8]
+            [-1.2, 2.1],
+            [0.86, 2.1],
+            [0.92, 2.2],
+            [-1.24, 2.25],
+            [-1.34, 2.05]
           ],
           1.5,
           '#16171e',
@@ -1021,10 +1021,10 @@ void main(){ int k=int(vC.a+.5); vec3 a=vC.rgb,n=normalize(vN),E=vec3(0.),v=norm
           'p'
         );
         for (const s of [-1, 1]) {
-          k.rod([s * 0.66, 1.1, 1.16], [s * 0.7, 1.86, 0.84], 0.035, 'black', 6);
-          k.rod([s * 0.68, 0.7, -0.1], [s * 0.7, 1.86, -0.1], 0.03, 'black', 6);
+          k.rod([s * 0.66, 1.1, 1.16], [s * 0.7, 2.12, 0.84], 0.035, 'black', 6);
+          k.rod([s * 0.68, 0.7, -0.1], [s * 0.7, 2.12, -0.1], 0.03, 'black', 6);
           k.on('GB', () => {
-            k.box(0.04, 0.04, 2.2, s * 0.73, 1.86, -0.2, 'white', 0.01);
+            k.box(0.04, 0.04, 2.2, s * 0.73, 2.12, -0.2, 'white', 0.01);
             k.box(0.04, 0.035, 2.3, s * 0.71, 0.28, 0, 'white', 0.01);
           });
           k.on('H', () => k.at(s * 0.42, 0.8, 1.29, () => k.tube(0.11, 0.06, 0, 0, 0, 'white', { n: 10, b: 0.01 })));
@@ -1038,7 +1038,7 @@ void main(){ int k=int(vC.a+.5); vec3 a=vC.rgb,n=normalize(vN),E=vec3(0.),v=norm
         k.box(0.6, 0.12, 0.36, 0, 0.66, 0.1, '#3a3f4e', 0.04);
         k.on('M', () => k.rod([-0.34, 1.06, 0.74], [0.34, 1.06, 0.74], 0.025, 'steel', 6));
         k.on('G', () => {
-          for (let i = 0; i < 7; i++) k.ball(0.04, -0.6 + i * 0.2, 1.98, 0.9, NEONS[i], 6);
+          for (let i = 0; i < 7; i++) k.ball(0.04, -0.6 + i * 0.2, 2.24, 0.9, NEONS[i], 6);
         });
         k.box(0.7, 0.16, 0.03, 0, 1.24, -1.35, '#ffd22e', 0.01);
       });
@@ -1141,9 +1141,9 @@ void main(){ int k=int(vC.a+.5); vec3 a=vC.rgb,n=normalize(vN),E=vec3(0.),v=norm
           k.box(0.8, 0.7, 1.7, 0, 0.8, 0.9, 'white', 0.1);
           k.box(1.5, 0.5, 1.2, 0, 0.8, -0.7, 'white', 0.1);
           for (const s of [-1, 1]) k.box(0.4, 0.12, 1.4, s * 0.82, 1.36, -0.8, 'white', 0.05);
-          k.box(1.5, 0.12, 1.4, 0, 2.6, -0.6, 'white', 0.05);
+          k.box(1.5, 0.14, 1.4, 0, 2.86, -0.6, 'white', 0.05);
         });
-        for (const s of [-1, 1]) for (const z of [-1.2, 0]) k.rod([s * 0.66, 1.3, z], [s * 0.66, 2.6, z], 0.04, 'black', 5);
+        for (const s of [-1, 1]) for (const z of [-1.2, 0]) k.rod([s * 0.66, 1.3, z], [s * 0.66, 2.86, z], 0.04, 'black', 5);
         k.cyl(0.07, 0.8, 0.24, 1.5, 1.3, 'black', { n: 8 });
         k.box(0.6, 0.3, 0.5, 0, 1.3, -0.8, 'black', 0.06);
         for (const s of [-1, 1]) k.on('H', () => k.box(0.2, 0.16, 0.05, s * 0.26, 1.24, 1.75, 'white', 0.03));

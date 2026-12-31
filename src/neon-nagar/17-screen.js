@@ -2459,6 +2459,15 @@
           k = min((w / 2 - 46) / (abs(dx) || 1), (hh / 2 - (dy > 0 ? 170 : 100)) / (abs(dy) || 1));
         X = min(cx1 + dx * min(1, k), w - 84);
         Y = cy1 + dy * min(1, k);
+        if ((U4.boxT = (U4.boxT || 0) - 1) < 0) {
+          U4.boxT = 40;
+          U4.box = [U4.mapbox, U4.tools, U4.job, U4.speed]
+            .filter(e => e && !e.hidden && e.offsetParent)
+            .map(e => e.getBoundingClientRect())
+            .filter(b => b.width > 8 && b.width < w * 0.8);
+        }
+        for (const b of U4.box)
+          if (X + 78 > b.left && X - 20 < b.right && Y + 20 > b.top && Y - 20 < b.bottom) Y = b.top > hh / 2 ? b.top - 26 : b.bottom + 28;
       }
       m.hidden = d < 5;
       m.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;

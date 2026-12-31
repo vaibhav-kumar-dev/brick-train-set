@@ -201,6 +201,7 @@
       for (let y = h * 0.42; y < h; y += h * 0.3) {
         L.box(x, 3.3 + y, z, w - g * 2 + 1, h * 0.13, d * 0.8, ST.glass, '#28618f', n, { p: 170, solid: 1 });
         band(L, x, 3.3 + y, z, w - g * 2, d * 0.8, n, 0.5);
+        L.box(x, 3.18 + y, z, w - g * 2 + 0.3, 0.14, d * 0.8 + 0.3, ST.plain, '#20243a');
       }
       L.box(x, 3.3 + h, z, w + 1.5, 4, d + 1.5, ST.tech, '#4c5470', n, { solid: 1 });
       band(L, x, 3.3 + h + 4, z, w + 1.5, d + 1.5, n, 0.6);

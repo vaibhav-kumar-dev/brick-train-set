@@ -208,7 +208,8 @@
     }
     put(x, y, z, yaw, sx, sz, k, r, g, b, a, rise = 0) {
       if (this.n >= FMAX) return;
-      const i = this.n * 8,
+      if (k == 4 && rise) a *= clamp((hypot(x - cam4.position.x, z - cam4.position.z) - 3) / 7, 0, 1);
+      /* no wall of light right in front of the eye */ const i = this.n * 8,
         j = this.n++ * 4,
         F = this.F,
         K = this.K;
